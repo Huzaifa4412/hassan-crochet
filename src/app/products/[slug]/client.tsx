@@ -836,12 +836,12 @@ export default function ProductClient({ product }: ProductClientProps) {
                           htmlFor="custom-text"
                           className="text-xs sm:text-sm font-medium"
                         >
-                          Your Message
+                          Name for the sweater
                         </Label>
-                        <div className="flex gap-1.5 sm:gap-2">
+                        <div className="flex flex-col gap-2 sm:flex-row">
                           <Input
                             id="custom-text"
-                            placeholder="Type your message..."
+                            placeholder="Type the name"
                             value={customText}
                             onChange={(e) => setCustomText(e.target.value)}
                             onKeyDown={(e) =>
@@ -850,12 +850,12 @@ export default function ProductClient({ product }: ProductClientProps) {
                             className="h-10 flex-1 rounded-xl border-[#ead7c7] bg-[#fffaf4] text-sm focus-visible:ring-[#cf6f3f] sm:h-11"
                           />
                           <Button
+                            type="button"
                             onClick={handleAddText}
-                            size="icon"
-                            className="h-10 w-10 rounded-xl bg-[#cf6f3f] text-white hover:bg-[#b95c33] sm:h-11 sm:w-11"
+                            className="h-10 shrink-0 rounded-xl bg-[#cf6f3f] px-3 text-xs font-semibold text-white hover:bg-[#b95c33] sm:h-11 sm:text-sm"
                             disabled={!customText.trim()}
                           >
-                            <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                            Add name to preview
                           </Button>
                         </div>
                       </div>
@@ -1225,7 +1225,7 @@ export default function ProductClient({ product }: ProductClientProps) {
                 </Button>
                 <p className="text-center text-xs leading-relaxed text-[#f5d6bd] sm:text-base">
                   Product total: {formatPrice(productTotal)} USD. Name included;
-                  icons add {formatPrice(ICON_PRICE)} each. Free shipping. Review your saved design in the cart, then complete payment on Etsy.
+                  icons add {formatPrice(ICON_PRICE)} each. Free shipping. Preview and save your design here, then choose your size and pay on Etsy.
                 </p>
                 <div className="grid grid-cols-3 gap-2 sm:gap-3 pt-1 sm:pt-2">
                   <div className="text-center">
