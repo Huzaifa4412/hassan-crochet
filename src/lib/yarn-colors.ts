@@ -1,0 +1,30 @@
+export const DEFAULT_YARN_COLOR = "#0E0F11";
+
+// Chart order. The hex values approximate the photographed yarn for the preview.
+export const YARN_COLORS = [
+  { name: "Red (#219)", value: "#861624" },
+  { name: "Khaki (#229)", value: "#896A4A" },
+  { name: "Rust Red (#221)", value: "#511B21" },
+  { name: "Dark Gray (#217)", value: "#545359" },
+  { name: "Sea Blue (#218)", value: "#22335B" },
+  { name: "White (#220)", value: "#EBE8E1" },
+  { name: "Navy Blue (#38)", value: "#1F2136" },
+  { name: "Cream-Colored (#225)", value: "#BDB6A6" },
+  { name: "Rose Pink (#208)", value: "#8E5A5C" },
+  { name: "Pink (#202)", value: "#A78697" },
+  { name: "Lemon Yellow (#203)", value: "#BA9948" },
+  { name: "Green (#212)", value: "#869D88" },
+  { name: "Purple (#207)", value: "#8B64A3" },
+  { name: "Brown (#230)", value: "#6B3D28" },
+  { name: "Army Green (#215)", value: "#496040" },
+  { name: "Coffee (#236)", value: "#372D24" },
+  { name: "Light Pink (#2216)", value: "#EEBFCE" },
+  { name: "Fuchsia (#222)", value: "#42121D" },
+  { name: "Gray (#235)", value: "#646363" },
+  { name: "Turmeric Yellow (#205)", value: "#9E672C" },
+  { name: "Light Blue (#216)", value: "#5F7BA2" },
+  { name: "Canary Yellow (#2105)", value: "#EEBE61" },
+  { name: "Violet (#233)", value: "#443A57" },
+  { name: "Light Yellow (#204)", value: "#DFCE9C" },
+  { name: "Black (#239)", value: DEFAULT_YARN_COLOR },
+];

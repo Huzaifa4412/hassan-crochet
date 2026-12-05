@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useImperativeHandle, forwardRef, useState } from "react";
 import * as fabric from "fabric";
+import { YARN_COLORS } from "@/lib/yarn-colors";
 
 export interface CustomizationCanvasRef {
     addText: (text: string, font: string, color: string) => void;
@@ -156,12 +157,6 @@ const CustomizationCanvas = forwardRef<CustomizationCanvasRef, CustomizationCanv
             };
             canvas.on('object:added', syncIcons);
             canvas.on('object:removed', syncIcons);
-            canvas.on('object:removed', (e: { target: CustomFabricObject }) => {
-                const target = e.target as CustomFabricObject;
-                if (target && target.customType && target.customName) {
-                    onObjectRemovedRef.current?.(target.customType, target.customName);
-                }
-            });
 
             // Cleanup
             return () => {
@@ -386,7 +381,10 @@ const CustomizationCanvas = forwardRef<CustomizationCanvasRef, CustomizationCanv
                     preview,
                     design: JSON.stringify(design),
                     details: design.map((object) => object.type === "text"
-                        ? `Lettering: ${object.lettering.map((part) => `${part.text} (font: ${part.font}; color: ${part.color})`).join(" ")}`
+                        ? `Lettering: ${object.lettering.map((part) => {
+                            const yarn = YARN_COLORS.find(({ value }) => value === part.color);
+                            return `${part.text} (font: ${part.font}; color: ${yarn?.name ?? part.color})`;
+                        }).join(" ")}`
                         : `Icon: ${object.name}`).join("\n"),
                     iconCount: design.filter((object) => object.type === "icon").length,
                 };
@@ -675,6 +673,8 @@ const CustomizationCanvas = forwardRef<CustomizationCanvasRef, CustomizationCanv
                             scaleX: activeObject.scaleX,
                             scaleY: activeObject.scaleY,
                         });
+                        (group as CustomFabricObject).customType = 'text';
+                        (group as CustomFabricObject).customName = text;
 
                         // Replace the textbox with the group
                         fabricCanvas.remove(activeObject);
@@ -724,12 +724,16 @@ const CustomizationCanvas = forwardRef<CustomizationCanvasRef, CustomizationCanv
                             originX: group.originX,
                             originY: group.originY,
                             angle: group.angle,
+                            scaleX: group.scaleX,
+                            scaleY: group.scaleY,
                             fontSize: firstObj.fontSize || 32,
                             fontFamily: font || firstObj.fontFamily || "sans-serif",
                             fill: color,
                             width: 200,
                             textAlign: "center",
                         });
+                        (textObj as CustomFabricObject).customType = 'text';
+                        (textObj as CustomFabricObject).customName = text;
 
                         // Replace the group with the textbox
                         fabricCanvas.remove(group);
@@ -761,7 +765,12 @@ const CustomizationCanvas = forwardRef<CustomizationCanvasRef, CustomizationCanv
                 
                 const activeObjects = fabricCanvas.getActiveObjects();
                 if (activeObjects.length > 0) {
-                    activeObjects.forEach(obj => fabricCanvas.remove(obj));
+                    activeObjects.forEach((obj: CustomFabricObject) => {
+                        fabricCanvas.remove(obj);
+                        if (obj.customType && obj.customName) {
+                            onObjectRemovedRef.current?.(obj.customType, obj.customName);
+                        }
+                    });
                     fabricCanvas.discardActiveObject();
                     fabricCanvas.requestRenderAll();
                 }

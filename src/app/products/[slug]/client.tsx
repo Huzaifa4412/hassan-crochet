@@ -40,6 +40,8 @@ import { useToaster } from "@/components/ui/toast";
 import * as pixel from "@/lib/fpixel";
 import { addCartItem } from "@/lib/cart-store";
 import { trackShoppingEvent } from "@/lib/shopping-events";
+import { DEFAULT_YARN_COLOR, YARN_COLORS } from "@/lib/yarn-colors";
+import colorGuide from "../../../../public/colors/color-guide.jpg";
 import { useRouter } from "next/navigation";
 import {
   getCustomizationPixelPayload,
@@ -146,39 +148,6 @@ const ICONS = [
   { name: "Christmas Tree", url: "/icons/Chrisman Tree.png" },
   { name: "Santa", url: "/icons/Santa.png" },
   { name: "Ring Bell", url: "/icons/Ring Bell.png" },
-];
-
-// Single color options
-const SINGLE_TEXT_COLORS = [
-  { name: "Midnight Black (A1)", value: "#1A1A1D", preview: "#1A1A1D" },
-  { name: "Deep Maroon (A2)", value: "#800020", preview: "#800020" },
-  { name: "Rosewood (A3)", value: "#9E5B53", preview: "#9E5B53" },
-  { name: "Charcoal Grey (A4)", value: "#545454", preview: "#545454" },
-  { name: "Royal Blue (A5)", value: "#2B3399", preview: "#2B3399" },
-  { name: "Sand (A6)", value: "#D2B48C", preview: "#D2B48C" },
-  { name: "Baby Pink (A7)", value: "#F4C2C2", preview: "#F4C2C2" },
-  { name: "Grass Green (A8)", value: "#567D46", preview: "#567D46" },
-  { name: "Sunflower Yellow (A9)", value: "#FFC300", preview: "#FFC300" },
-  { name: "Grape Purple (A10)", value: "#6F2DA8", preview: "#6F2DA8" },
-  { name: "Sage Green (A11)", value: "#8A9A5B", preview: "#8A9A5B" },
-  { name: "Denim Blue (A12)", value: "#5D8AA8", preview: "#5D8AA8" },
-  { name: "Deep Cobalt (A13)", value: "#0047AB", preview: "#0047AB" },
-  { name: "Turquoise (A14)", value: "#00CED1", preview: "#00CED1" },
-  { name: "Hot Pink (A15)", value: "#FF69B4", preview: "#FF69B4" },
-  { name: "Terracotta (A16)", value: "#E2725B", preview: "#E2725B" },
-  { name: "Bright Orange (A17)", value: "#FF8C00", preview: "#FF8C00" },
-  { name: "Dusty Rose (A18)", value: "#DCAE96", preview: "#DCAE96" },
-  { name: "Lavender (A19)", value: "#B57EDC", preview: "#B57EDC" },
-  { name: "Pale Mint (A20)", value: "#F5FFFA", preview: "#F5FFFA" },
-  { name: "Forest Green (A21)", value: "#014421", preview: "#014421" },
-  { name: "Olive Green (A22)", value: "#BAB86C", preview: "#BAB86C" },
-  { name: "Mustard Yellow (A23)", value: "#E1AD01", preview: "#E1AD01" }, // A23
-  { name: "Stone Grey (A24)", value: "#888581", preview: "#888581" }, // A24
-  { name: "Antique Rose (A25)", value: "#9B5D65", preview: "#9B5D65" }, // A25
-  { name: "Dark Moss (A26)", value: "#4A5D23", preview: "#4A5D23" }, // A26
-  { name: "Neon Lime (A27)", value: "#CCFF00", preview: "#CCFF00" }, // A27
-  { name: "Taupe (A28)", value: "#B38B6D", preview: "#B38B6D" }, // A28
-  { name: "Seafoam Blue (A29)", value: "#93A8AC", preview: "#93A8AC" }, // A29
 ];
 
 // Multi-color palette options with individual swatches
@@ -430,7 +399,7 @@ export default function ProductClient({ product }: ProductClientProps) {
 
   // Customization state
   const [customText, setCustomText] = useState("");
-  const [textColor, setTextColor] = useState(SINGLE_TEXT_COLORS[0].value);
+  const [textColor, setTextColor] = useState(DEFAULT_YARN_COLOR);
   const [textFont, setTextFont] = useState(FONTS[0].value);
   const [isMultiColor, setIsMultiColor] = useState(false);
   const [addedIcons, setAddedIcons] = useState<string[]>([]);
@@ -458,7 +427,7 @@ export default function ProductClient({ product }: ProductClientProps) {
 
   const textColorName = isMultiColor
     ? MULTI_COLOR_PALETTES.find((p) => p.value === textColor)?.name
-    : SINGLE_TEXT_COLORS.find((c) => c.value === textColor)?.name;
+    : YARN_COLORS.find((c) => c.value === textColor)?.name;
   const textFontName = FONTS.find((f) => f.value === textFont)?.name;
 
   const customizationPixelPayload = useMemo(
@@ -607,7 +576,7 @@ export default function ProductClient({ product }: ProductClientProps) {
     canvasRef.current?.download();
   };
 
-  const currentSummary = `Product: ${product.title} | Color: ${selectedColor?.name} | Text: ${addedTexts.length > 0 ? addedTexts.map((t) => t.text).join(", ") : "None"} | Text Color: ${isMultiColor ? MULTI_COLOR_PALETTES.find((p) => p.value === textColor)?.name : SINGLE_TEXT_COLORS.find((c) => c.value === textColor)?.name} | Font: ${FONTS.find((f) => f.value === textFont)?.name} | Icons: ${addedIcons.length > 0 ? addedIcons.join(", ") : "None"}`;
+  const currentSummary = `Product: ${product.title} | Color: ${selectedColor?.name} | Text: ${addedTexts.length > 0 ? addedTexts.map((t) => t.text).join(", ") : "None"} | Text Color: ${textColorName} | Font: ${textFontName} | Icons: ${addedIcons.length > 0 ? addedIcons.join(", ") : "None"}`;
 
   const pricedSummary = `${currentSummary} | Base price (name included): ${formatPrice(PRODUCT_BASE_PRICE)} USD | Icons: ${addedIcons.length} x ${formatPrice(ICON_PRICE)} USD = ${formatPrice(addedIcons.length * ICON_PRICE)} USD | Shipping: Free | Product total: ${formatPrice(productTotal)} USD (any applicable taxes shown at Etsy checkout)`;
 
@@ -672,7 +641,7 @@ export default function ProductClient({ product }: ProductClientProps) {
         </nav>
 
         {/* Main Content - Flex container with sticky */}
-        <div className="grid w-full gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
+        <div className="grid w-full grid-cols-1 gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:items-start">
           {/* Left Column - Canvas (Sticky on all devices) */}
           <motion.div
             initial={false}
@@ -929,26 +898,20 @@ export default function ProductClient({ product }: ProductClientProps) {
                                 aria-label="Open real text color guide"
                               >
                                 <Image
-                                  src="/colors/color-guide.avif"
+                                  src={colorGuide}
                                   alt=""
                                   fill
                                   sizes="64px"
-                                  className="object-cover"
+                                  className="object-contain"
                                 />
                               </button>
                               <div className="min-w-0 flex-1">
-                                <div className="mb-1 flex flex-wrap items-center gap-2">
-                                  <span className="rounded-full bg-[#cf6f3f] px-2 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">
-                                    Recommended
-                                  </span>
-                                  <span className="text-xs font-bold text-[#251611]">
-                                    Check real thread colors first
-                                  </span>
-                                </div>
+                                <p className="mb-1 text-xs font-bold text-[#251611]">
+                                  {YARN_COLORS.length} lettering yarn shades
+                                </p>
                                 <p className="text-xs leading-5 text-[#7a6258]">
-                                  Website swatches are only previews. Open the
-                                  guide to compare real text/thread colors and
-                                  avoid color misunderstanding.
+                                  Compare the photographed yarn shades and their
+                                  color numbers before choosing.
                                 </p>
                               </div>
                             </div>
@@ -964,8 +927,11 @@ export default function ProductClient({ product }: ProductClientProps) {
                         </div>
 
                         {/* Single Colors Grid */}
-                        <div className="flex flex-wrap gap-1.5 sm:gap-2 p-1 overflow-hidden">
-                          {SINGLE_TEXT_COLORS.map((color) => (
+                        <p aria-live="polite" className="text-xs font-medium text-[#5c4036]">
+                          Selected: {textColorName}
+                        </p>
+                        <div role="group" aria-label="Single lettering colors" className="flex flex-wrap gap-1.5 sm:gap-2 p-1">
+                          {YARN_COLORS.map((color) => (
                             <TooltipProvider key={color.value}>
                               <Tooltip>
                                 <TooltipTrigger asChild>
@@ -976,13 +942,15 @@ export default function ProductClient({ product }: ProductClientProps) {
                                     aria-label={color.name}
                                     className={`relative size-8 overflow-hidden rounded-xl border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#cf6f3f] focus:ring-offset-2 ${
                                       textColor === color.value && !isMultiColor
+                                    type="button"
                                         ? "border-[#cf6f3f] shadow-lg ring-2 ring-[#cf6f3f]/25"
                                         : "border-[#ead7c7] opacity-75 shadow-sm hover:opacity-100"
                                     }`}
                                   >
+                                    aria-pressed={textColor === color.value && !isMultiColor}
                                     <div
                                       className="w-full h-full"
-                                      style={{ backgroundColor: color.preview }}
+                                      style={{ backgroundColor: color.value }}
                                     />
                                     {textColor === color.value &&
                                       !isMultiColor && (
@@ -993,7 +961,7 @@ export default function ProductClient({ product }: ProductClientProps) {
                                   </button>
                                 </TooltipTrigger>
                                 <TooltipContent side="top">
-                                  <p className="font-medium">{`${color.name}`}</p>
+                                  <p className="font-medium">{color.name}</p>
                                 </TooltipContent>
                               </Tooltip>
                             </TooltipProvider>
@@ -1141,13 +1109,7 @@ export default function ProductClient({ product }: ProductClientProps) {
                           Text Color:
                         </span>
                         <span className="font-medium text-[#251611]">
-                          {isMultiColor
-                            ? MULTI_COLOR_PALETTES.find(
-                                (p) => p.value === textColor,
-                              )?.name
-                            : SINGLE_TEXT_COLORS.find(
-                                (c) => c.value === textColor,
-                              )?.name}
+                          {textColorName}
                         </span>
                         <span className="text-[#7a6258]">Icons:</span>
                         <span className="font-medium text-[#251611]">
@@ -1364,18 +1326,15 @@ export default function ProductClient({ product }: ProductClientProps) {
                 Text Color Guide
               </DialogTitle>
               <DialogDescription className="text-sm leading-6 text-[#7a6258]">
-                Use this photo as the closest reference for real text/thread
-                colors. The final handmade result may still vary slightly with
-                lighting, thread dye lots, and screen display settings.
+                Match the yarn name and number to a lettering swatch. Screen
+                previews are approximate.
               </DialogDescription>
             </DialogHeader>
             <div className="px-5 pb-5 sm:px-6 sm:pb-6">
               <div className="relative overflow-hidden rounded-[1.5rem] border border-[#ead7c7] bg-white shadow-[0_18px_55px_rgba(124,82,58,0.12)]">
                 <Image
-                  src="/colors/color-guide.avif"
-                  alt="Real crochet text color guide"
-                  width={1400}
-                  height={1000}
+                  src={colorGuide}
+                  alt={`Photographed chart of all ${YARN_COLORS.length} lettering yarn shades, from Red (#219) to Black (#239).`}
                   className="h-auto w-full"
                   sizes="(min-width: 768px) 768px, 100vw"
                 />
@@ -1387,3 +1346,12 @@ export default function ProductClient({ product }: ProductClientProps) {
     </div>
   );
 }
+              <a
+                href={colorGuide.src}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-[#8a482d] underline underline-offset-4"
+              >
+                <ZoomIn aria-hidden="true" className="size-4" />
+                Open full-size chart (new tab)
+              </a>

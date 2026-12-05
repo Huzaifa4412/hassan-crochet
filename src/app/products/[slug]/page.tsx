@@ -5,6 +5,7 @@ import { getAllProducts, getProductBySlug } from "@/sanity/queries";
 import ProductClient from "./client";
 import { absoluteUrl, buildMetadata, serializeJsonLd, truncateDescription } from "@/lib/seo";
 import { canonicalSweaterSlug } from "@/lib/catalog-routes";
+import { YARN_COLORS } from "@/lib/yarn-colors";
 import { PRODUCT_BASE_PRICE, PRODUCT_CURRENCY } from "@/lib/pricing";
 
 interface ProductPageProps {
@@ -30,7 +31,7 @@ export async function generateMetadata({
     title: product.seoTitle || (slug === canonicalSweaterSlug ? "Personalized Baby Name Sweater with Hand Embroidery" : product.title),
     description:
       product.seoDescription ||
-      (slug === canonicalSweaterSlug ? "Preview a personalized baby name sweater with your choice of lettering, thread colors, and icons. Review sizes and complete your custom order on Etsy." : undefined) ||
+      (slug === canonicalSweaterSlug ? `Customize a 100% cotton baby name sweater with hand-stitched lettering and icons. Preview ${YARN_COLORS.length} lettering yarn shades before Etsy checkout. Free US shipping.` : undefined) ||
       product.shortDescription ||
       product.description ||
       `Personalize ${product.title} at Knitty Petit. Preview your design and complete your order on Etsy.`,
