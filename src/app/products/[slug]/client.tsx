@@ -936,18 +936,18 @@ export default function ProductClient({ product }: ProductClientProps) {
                               <Tooltip>
                                 <TooltipTrigger asChild>
                                   <button
+                                    type="button"
                                     onClick={() =>
                                       handleTextColorChange(color.value, false)
                                     }
                                     aria-label={color.name}
+                                    aria-pressed={textColor === color.value && !isMultiColor}
                                     className={`relative size-8 overflow-hidden rounded-xl border-2 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#cf6f3f] focus:ring-offset-2 ${
                                       textColor === color.value && !isMultiColor
-                                    type="button"
                                         ? "border-[#cf6f3f] shadow-lg ring-2 ring-[#cf6f3f]/25"
                                         : "border-[#ead7c7] opacity-75 shadow-sm hover:opacity-100"
                                     }`}
                                   >
-                                    aria-pressed={textColor === color.value && !isMultiColor}
                                     <div
                                       className="w-full h-full"
                                       style={{ backgroundColor: color.value }}
@@ -1339,13 +1339,6 @@ export default function ProductClient({ product }: ProductClientProps) {
                   sizes="(min-width: 768px) 768px, 100vw"
                 />
               </div>
-            </div>
-          </DialogContent>
-        </Dialog>
-      </div>
-    </div>
-  );
-}
               <a
                 href={colorGuide.src}
                 target="_blank"
@@ -1355,3 +1348,10 @@ export default function ProductClient({ product }: ProductClientProps) {
                 <ZoomIn aria-hidden="true" className="size-4" />
                 Open full-size chart (new tab)
               </a>
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
+    </div>
+  );
+}
