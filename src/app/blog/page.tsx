@@ -7,6 +7,7 @@ import { absoluteUrl, buildMetadata, serializeJsonLd, siteName, siteUrl } from "
 import { urlFor } from "@/sanity/lib/image";
 import { CalendarDays, Clock, ArrowRight, Sparkles, BookOpen, HeartHandshake } from "lucide-react";
 import { calculateReadingTime } from "@/lib/blog-utils";
+import { YARN_COLORS } from "@/lib/yarn-colors";
 
 export const revalidate = 60;
 
@@ -289,7 +290,7 @@ export default async function BlogPage() {
                 Ready to create a one-of-a-kind name sweater?
               </h2>
               <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
-                Choose from 16 timeless yarn colors, enter their name, and pick playful motifs. Each piece is hand-embroidered with care in our studio.
+                Choose from {YARN_COLORS.length} lettering yarn shades, enter their name, and pick playful motifs. Each piece is hand-embroidered with care in our studio.
               </p>
               <div className="pt-2 flex flex-wrap gap-4">
                 <Link
